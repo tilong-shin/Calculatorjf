@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #5f2eea, #3a0ca3);
+}
+
+.calculator {
+  width: 320px;
+  background: #1c1c28;
+  padding: 20px;
+  border-radius: 22px;
+}
+
+.display {
+  height: 70px;
+  background: #0f0f1a;
+  color: white;
+  padding: 15px;
+  text-align: right;
+  border-radius: 12px;
+  margin-bottom: 18px;
+
+  font-size: clamp(1.2rem, 5vw, 2rem);
+
+  /* ✅ prevents overflow */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* MAIN GRID */
+.buttons {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 12px;
+}
+
+/* NUMBERS GRID */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* OPERATORS GRID */
+.operators {
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  gap: 12px;
+}
+
+button {
+  height: 55px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.number {
+  background: #2a2a3d;
+  color: white;
+}
+
+.operator {
+  background: #6c63ff;
+  color: white;
+}
+
+.clear {
+  background: #ff5c5c;
+  color: white;
+}
+
+.backspace {
+  background: #444;
+  color: white;
+}
+
+.equal {
+  background: #00c853;
+  color: white;
+}
+
+footer {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <div id="display" class="display">0</div>
+
+  <div class="buttons">
+
+    <!-- LEFT SIDE: NUMBERS -->
+    <div class="numbers">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="backspace" onclick="backspace()">⌫</button>
+      <button class="number" onclick="append('7')">7</button>
+
+      <button class="number" onclick="append('8')">8</button>
+      <button class="number" onclick="append('9')">9</button>
+      <button class="number" onclick="append('4')">4</button>
+
+      <button class="number" onclick="append('5')">5</button>
+      <button class="number" onclick="append('6')">6</button>
+      <button class="number" onclick="append('1')">1</button>
+
+      <button class="number" onclick="append('2')">2</button>
+      <button class="number" onclick="append('3')">3</button>
+      <button class="number" onclick="append('0')">0</button>
+
+      <button class="number" onclick="append('.')">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+
+    <!-- RIGHT SIDE: OPERATORS -->
+    <div class="operators">
+      <button class="operator" onclick="append('/')">÷</button>
+      <button class="operator" onclick="append('*')">×</button>
+      <button class="operator" onclick="append('-')">−</button>
+      <button class="operator" onclick="append('+')">+</button>
+    </div>
+
+  </div>
+
+  <footer>First GitHub Project</footer>
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function append(value) {
+  if (display.innerText === "0") {
+    display.innerText = value;
+  } else {
+    display.innerText += value;
+  }
+}
+
+function clearDisplay() {
+  display.innerText = "0";
+}
+
+function backspace() {
+  display.innerText =
+    display.innerText.length > 1
+      ? display.innerText.slice(0, -1)
+      : "0";
+}
+
+function calculate() {
+  try {
+    let result = eval(display.innerText);
+
+    // ✅ fix floating precision & long decimals
+    result = parseFloat(result.toFixed(10));
+
+    display.innerText = result;
+  } catch {
+    display.innerText = "Error";
+  }
+}
+</script>
+
+</body>
+</html>
